@@ -1,9 +1,18 @@
 import express from "express";
+import cors from "cors";
 import mongoose from "mongoose";
 import authRoutes from "./modules/auth/routes";
+import clientRoutes from "./modules/clients/route";
+import projectRoutes from "./modules/projects/route";
+import invoiceRoutes from "./modules/invoices/route";
+import invoiceImportRoutes from "./modules/invoices/importRoute";
 import { errorHandler } from "./middleware/errorHandler";
 
 const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173"
+}));
 
 app.use(express.json());
 
@@ -19,6 +28,10 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/auth", authRoutes);
+app.use("/clients", clientRoutes);
+app.use("/projects", projectRoutes);
+app.use("/invoices", invoiceImportRoutes);
+app.use("/invoices", invoiceRoutes);
 
 app.use(errorHandler);
 

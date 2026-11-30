@@ -1,3 +1,5 @@
+import "multer";
+
 export {};
 
 declare global {
