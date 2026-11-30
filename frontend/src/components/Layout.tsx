@@ -16,6 +16,7 @@ export default function Layout() {
         <h2>InsightBoard</h2>
 
         <nav>
+          <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/clients">Clients</NavLink>
           <NavLink to="/projects">Projects</NavLink>
           <NavLink to="/invoices">Invoices</NavLink>

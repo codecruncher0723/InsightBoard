@@ -7,6 +7,7 @@ import projectRoutes from "./modules/projects/route";
 import invoiceRoutes from "./modules/invoices/route";
 import invoiceImportRoutes from "./modules/invoices/importRoute";
 import { errorHandler } from "./middleware/errorHandler";
+import dashboardRoutes from "./modules/dashboard/route";
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use("/clients", clientRoutes);
 app.use("/projects", projectRoutes);
 app.use("/invoices", invoiceImportRoutes);
 app.use("/invoices", invoiceRoutes);
+app.use("/dashboard", dashboardRoutes);
 
 app.use(errorHandler);
 
