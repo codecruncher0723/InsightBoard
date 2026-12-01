@@ -20,6 +20,7 @@ export default function Layout() {
           <NavLink to="/clients">Clients</NavLink>
           <NavLink to="/projects">Projects</NavLink>
           <NavLink to="/invoices">Invoices</NavLink>
+          <NavLink to="/billing">Billing</NavLink>
         </nav>
 
         <button onClick={logout}>Logout</button>

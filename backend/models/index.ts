@@ -1,4 +1,6 @@
 import mongoose, { Schema, model } from "mongoose";
+import PaymentEvent from "./PaymentEvet";
+import Subscription from "./Subscription";
 
 const UserSchema = new Schema({
   name: { type: String, required: true, trim: true },
@@ -48,21 +50,6 @@ const InvoiceSchema = new Schema({
 InvoiceSchema.index({ organizationId: 1, dueDate: 1 });
 InvoiceSchema.index({ organizationId: 1, status: 1 });
 
-const SubscriptionSchema = new Schema({
-  organizationId: { type: Schema.Types.ObjectId, ref: "Organization", required: true, unique: true },
-  stripeCustomerId: { type: String, unique: true, sparse: true },
-  status: {
-  type: String,
-  enum: ["incomplete", "incomplete_expired", "trialing", "active", "past_due", "canceled", "unpaid", "paused"],
-  default: "incomplete"
-}
-}, { timestamps: false });
-
-const StripeEventSchema = new Schema({
-  eventId: { type: String, required: true, unique: true },
-  processedAt: { type: Date, default: Date.now }
-}, { timestamps: false });
-
 const AiSummarySchema = new Schema({
   organizationId: { type: Schema.Types.ObjectId, ref: "Organization", required: true },
   month: { type: String, required: true, match: /^\d{4}-\d{2}$/ },
@@ -71,12 +58,20 @@ const AiSummarySchema = new Schema({
 
 AiSummarySchema.index({ organizationId: 1, month: 1 }, { unique: true });
 
+const PaymentOrderSchema = new Schema({
+  organizationId: { type: Schema.Types.ObjectId, ref: "Organization", required: true },
+  orderId: { type: String, required: true, unique: true },
+  paymentId: { type: String },
+  amount: { type: Number, required: true }, // paise
+  status: { type: String, enum: ["CREATED", "PAID"], default: "CREATED" }
+}, { timestamps: { createdAt: true, updatedAt: false } });
+
+export const PaymentOrder = model("PaymentOrder", PaymentOrderSchema);
+export { PaymentEvent, Subscription };
 export const User = model("User", UserSchema);
 export const Organization = model("Organization", OrganizationSchema);
 export const Membership = model("Membership", MembershipSchema);
 export const Client = model("Client", ClientSchema);
 export const Project = model("Project", ProjectSchema);
 export const Invoice = model("Invoice", InvoiceSchema);
-export const Subscription = model("Subscription", SubscriptionSchema);
-export const StripeEvent = model("StripeEvent", StripeEventSchema);
 export const AiSummary = model("AiSummary", AiSummarySchema);

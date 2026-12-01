@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import Clients from "./pages/Clients";
 import Projects from "./pages/Projects";
 import Invoices from "./pages/Invoices";
+import Billing from "./pages/Billing";
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
             <Route path="/clients" element={<Clients />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/invoices" element={<Invoices />} />
+            <Route path="/billing" element={<Billing />} />
           </Route>
         </Route>
 

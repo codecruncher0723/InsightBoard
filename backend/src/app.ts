@@ -8,9 +8,10 @@ import invoiceRoutes from "./modules/invoices/route";
 import invoiceImportRoutes from "./modules/invoices/importRoute";
 import { errorHandler } from "./middleware/errorHandler";
 import dashboardRoutes from "./modules/dashboard/route";
+import billingRoutes from "./modules/billing/routes";
+import billingWebhookRoutes from "./modules/billing/webhookRoutes";
 
 const app = express();
-
 app.use(cors({
   origin: "http://localhost:5173"
 }));
@@ -28,12 +29,20 @@ app.get("/health", (_req, res) => {
   });
 });
 
+
 app.use("/auth", authRoutes);
 app.use("/clients", clientRoutes);
 app.use("/projects", projectRoutes);
 app.use("/invoices", invoiceImportRoutes);
 app.use("/invoices", invoiceRoutes);
 app.use("/dashboard", dashboardRoutes);
+app.use(
+  "/billing/webhook",
+  express.raw({ type: "application/json" }),
+  billingWebhookRoutes
+);
+app.use(express.json());
+app.use("/billing", billingRoutes);
 
 app.use(errorHandler);
 
