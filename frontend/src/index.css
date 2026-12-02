@@ -320,3 +320,64 @@ th {
     height: 280px;
   }
 }
+
+.ai-summary-page {
+  padding: 24px;
+}
+
+.ai-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.ai-summary-header p {
+  color: #64748b;
+}
+
+.ai-summary-header label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-summary-header input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.ai-summary-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 1000px;
+}
+
+.ai-summary-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.ai-summary-date,
+.ai-summary-note {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.ai-summary-error {
+  color: #dc2626;
+}
+
+@media (max-width: 700px) {
+  .ai-summary-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

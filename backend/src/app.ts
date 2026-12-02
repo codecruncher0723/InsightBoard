@@ -10,6 +10,7 @@ import { errorHandler } from "./middleware/errorHandler";
 import dashboardRoutes from "./modules/dashboard/route";
 import billingRoutes from "./modules/billing/routes";
 import billingWebhookRoutes from "./modules/billing/webhookRoutes";
+import aiSummaryRoutes from "./modules/aiSummary/routes";
 
 const app = express();
 app.use(cors({
@@ -45,5 +46,6 @@ app.use(express.json());
 app.use("/billing", billingRoutes);
 
 app.use(errorHandler);
+app.use("/ai-summary", aiSummaryRoutes);
 
 export default app;

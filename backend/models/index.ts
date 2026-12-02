@@ -1,6 +1,7 @@
 import mongoose, { Schema, model } from "mongoose";
 import PaymentEvent from "./PaymentEvet";
 import Subscription from "./Subscription";
+import AiSummary from "./AiSummary";
 
 const UserSchema = new Schema({
   name: { type: String, required: true, trim: true },
@@ -50,14 +51,6 @@ const InvoiceSchema = new Schema({
 InvoiceSchema.index({ organizationId: 1, dueDate: 1 });
 InvoiceSchema.index({ organizationId: 1, status: 1 });
 
-const AiSummarySchema = new Schema({
-  organizationId: { type: Schema.Types.ObjectId, ref: "Organization", required: true },
-  month: { type: String, required: true, match: /^\d{4}-\d{2}$/ },
-  summaryText: { type: String, required: true }
-}, { timestamps: false });
-
-AiSummarySchema.index({ organizationId: 1, month: 1 }, { unique: true });
-
 const PaymentOrderSchema = new Schema({
   organizationId: { type: Schema.Types.ObjectId, ref: "Organization", required: true },
   orderId: { type: String, required: true, unique: true },
@@ -67,11 +60,10 @@ const PaymentOrderSchema = new Schema({
 }, { timestamps: { createdAt: true, updatedAt: false } });
 
 export const PaymentOrder = model("PaymentOrder", PaymentOrderSchema);
-export { PaymentEvent, Subscription };
+export { PaymentEvent, Subscription, AiSummary };
 export const User = model("User", UserSchema);
 export const Organization = model("Organization", OrganizationSchema);
 export const Membership = model("Membership", MembershipSchema);
 export const Client = model("Client", ClientSchema);
 export const Project = model("Project", ProjectSchema);
 export const Invoice = model("Invoice", InvoiceSchema);
-export const AiSummary = model("AiSummary", AiSummarySchema);
